@@ -1,0 +1,158 @@
+
+@startuml
+!define primary_key(x) <b><color:red>#x</color></b>
+!define foreign_key(x) <color:blue>#x</color>
+!define unique_key(x) <color:green>#x</color>
+
+entity USERS {
+  * id : bigint <<primary_key>> 【主键】
+  username : varchar <<unique_key>> 【用户名】
+  password : varchar 【密码】
+  real_name : varchar 【真实姓名】
+  role : enum 【角色】
+  phone : varchar 【手机号】
+  email : varchar <<unique_key>> 【邮箱】
+  avatar : varchar 【头像】
+  date_of_birth : datetime 【出生日期】
+  gender : enum 【性别】
+  medical_history : text 【病史】
+  emergency_contact : varchar 【紧急联系人】
+  emergency_phone : varchar 【紧急电话】
+  doctor_title : varchar 【医生职称】
+  department : varchar 【科室】
+  specialty : text 【专业特长】
+  created_at : datetime 【创建时间】
+  updated_at : datetime 【更新时间】
+}
+
+entity HEALTH_RECORDS {
+  * id : bigint <<primary_key>> 【主键】
+  user_id : bigint <<foreign_key>> 【用户ID】
+  record_date : date 【记录日期】
+  record_time : time 【记录时间】
+  systolic_pressure : int 【收缩压】
+  diastolic_pressure : int 【舒张压】
+  heart_rate : int 【心率】
+  blood_sugar : decimal 【血糖】
+  blood_oxygen : int 【血氧】
+  weight : decimal 【体重】
+  temperature : decimal 【体温】
+  steps : int 【步数】
+  sleep_hours : decimal 【睡眠时长】
+  data_source : enum 【数据来源】
+  notes : text 【备注】
+  is_abnormal : boolean 【是否异常】
+  abnormal_reason : varchar 【异常原因】
+  recorded_at : datetime 【记录时间】
+}
+
+entity MEDICATIONS {
+  * id : bigint <<primary_key>> 【主键】
+  user_id : bigint <<foreign_key>> 【用户ID】
+  name : varchar 【药品名称】
+  description : varchar 【药品描述】
+  dosage : varchar 【剂量】
+  frequency : varchar 【用药频率】
+  start_date : date 【开始日期】
+  end_date : date 【结束日期】
+  is_active : boolean 【是否生效】
+  stock_quantity : int 【库存数量】
+  total_quantity : int 【总数量】
+  unit : varchar 【单位】
+  instructions : varchar 【用药说明】
+  created_at : date 【创建时间】
+}
+
+entity MEDICATION_RECORDS {
+  * id : bigint <<primary_key>> 【主键】
+  medication_id : bigint <<foreign_key>> 【药品ID】
+  taken_date : date 【服用日期】
+  taken_time : time 【服用时间】
+  is_taken : boolean 【是否服用】
+  actual_dosage : varchar 【实际剂量】
+  notes : varchar 【备注】
+  recorded_at : datetime 【记录时间】
+}
+
+entity APPOINTMENTS {
+  * id : bigint <<primary_key>> 【主键】
+  elderly_id : bigint <<foreign_key>> 【老人ID】
+  doctor_id : bigint <<foreign_key>> 【医生ID】
+  appointment_date : date 【预约日期】
+  time_slot : varchar 【时间段】
+  status : enum 【状态】
+  symptoms : text 【症状描述】
+  doctor_notes : text 【医生备注】
+  prescription : text 【处方信息】
+  appointment_fee : decimal 【诊费】
+  is_paid : boolean 【是否支付】
+  reminder_sent : boolean 【提醒发送】
+  reminder_sent_at : datetime 【提醒时间】
+  created_at : datetime 【创建时间】
+  updated_at : datetime 【更新时间】
+}
+
+entity HEALTH_REPORTS {
+  * id : bigint <<primary_key>> 【主键】
+  user_id : bigint <<foreign_key>> 【用户ID】
+  report_type : enum 【报告类型】
+  title : varchar 【报告标题】
+  start_date : date 【开始日期】
+  end_date : date 【结束日期】
+  content : text 【报告内容】
+  summary : varchar 【摘要】
+  doctor_comment : text 【医生评语】
+  risk_assessment : varchar 【风险评估】
+  recommendations : text 【建议】
+  generated_by : bigint <<foreign_key>> 【生成人】
+  is_shared : boolean 【是否分享】
+  generated_at : datetime 【生成时间】
+}
+
+entity NOTIFICATIONS {
+  * id : bigint <<primary_key>> 【主键】
+  user_id : bigint <<foreign_key>> 【用户ID】
+  title : varchar 【标题】
+  content : text 【内容】
+  type : enum 【类型】
+  priority_level : enum 【优先级】
+  related_id : bigint 【关联ID】
+  related_type : varchar 【关联类型】
+  is_read : boolean 【是否已读】
+  read_at : datetime 【阅读时间】
+  expires_at : datetime 【过期时间】
+  created_at : datetime 【创建时间】
+}
+
+entity FAMILY_ELDERLY_RELATION {
+  family_id : bigint <<foreign_key>> 【家属ID】
+  elderly_id : bigint <<foreign_key>> 【老人ID】
+  relationship : varchar 【关系】
+  created_at : datetime 【创建时间】
+}
+
+entity MEDICATION_REMINDER_TIMES {
+  medication_id : bigint <<foreign_key>> 【药品ID】
+  reminder_time : time 【提醒时间】
+  created_at : datetime 【创建时间】
+}
+
+' 定义关系
+USERS ||--o{ HEALTH_RECORDS : "拥有"
+USERS ||--o{ MEDICATIONS : "拥有"
+USERS ||--o{ APPOINTMENTS : "创建"
+USERS ||--o{ HEALTH_REPORTS : "拥有"
+USERS ||--o{ NOTIFICATIONS : "接收"
+
+MEDICATIONS ||--o{ MEDICATION_RECORDS : "包含"
+MEDICATIONS ||--o{ MEDICATION_REMINDER_TIMES : "设置提醒时间"
+
+APPOINTMENTS }o--|| USERS : "就诊老人"
+APPOINTMENTS }o--|| USERS : "接诊医生"
+
+HEALTH_REPORTS }o--|| USERS : "报告生成人"
+
+FAMILY_ELDERLY_RELATION }o--|| USERS : "家属"
+FAMILY_ELDERLY_RELATION }o--|| USERS : "关联老人"
+
+@enduml

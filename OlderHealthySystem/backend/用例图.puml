@@ -1,0 +1,63 @@
+@startuml 老年人健康管理系统用例图-左右分布
+
+left to right direction
+skinparam nodesep 20
+skinparam ranksep 40
+
+' 左侧：四个参与者
+actor 老人 as Elderly
+actor 家属 as Family
+actor 医生 as Doctor
+actor 系统管理员 as Admin
+
+' 右侧：系统边界和用例
+rectangle "老年人健康管理系统" {
+  ' 第一列：基础功能
+  (提交预约) as UC1
+  (查看健康记录) as UC2
+  (记录服药) as UC3
+  (查看通知) as UC4
+
+  ' 第二列：管理功能
+  (管理用药计划) as UC5
+  (处理预约) as UC6
+  (生成报告) as UC7
+  (用户管理) as UC8
+
+  ' 第三列：高级功能
+  (接收异常提醒) as UC9
+  (健康建议) as UC10
+  (系统监控) as UC11
+  (数据维护) as UC12
+}
+
+' 参与者与用例的横向连接关系
+Elderly --> UC1
+Elderly --> UC2
+Elderly --> UC3
+Elderly --> UC4
+
+Family --> UC1
+Family --> UC2
+Family --> UC5
+Family --> UC9
+
+Doctor --> UC2
+Doctor --> UC6
+Doctor --> UC7
+Doctor --> UC10
+
+Admin --> UC8
+Admin --> UC11
+Admin --> UC12
+Admin --> UC1
+Admin --> UC2
+
+' 用例间的包含关系
+UC5 ..> UC3 : <<include>>
+UC7 ..> UC2 : <<include>>
+UC9 ..> UC2 : <<extend>>
+UC10 ..> UC2 : <<extend>>
+
+
+@enduml

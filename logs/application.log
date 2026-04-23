@@ -1,0 +1,22 @@
+2025-12-09 17:15:52 - [main] INFO  c.e.o.OlderHealthySystemApplication - Starting OlderHealthySystemApplication using Java 22.0.2 with PID 15640 (D:\jaVA\OlderHealthySystem\OlderHealthySystem\backend\target\classes started by lenovo in D:\jaVA\OlderHealthySystem)
+2025-12-09 17:15:52 - [main] DEBUG c.e.o.OlderHealthySystemApplication - Running with Spring Boot v3.5.6, Spring v6.2.11
+2025-12-09 17:15:52 - [main] INFO  c.e.o.OlderHealthySystemApplication - No active profile set, falling back to 1 default profile: "default"
+2025-12-09 17:15:54 - [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'appointmentController': Unsatisfied dependency expressed through field 'appointmentService': Error creating bean with name 'appointmentService': Unsatisfied dependency expressed through field 'appointmentRepository': Error creating bean with name 'appointmentRepository' defined in com.elderlyhealth.olderhealthysystem.repository.AppointmentRepository defined in @EnableJpaRepositories declared on OlderHealthySystemApplication: Cannot resolve reference to bean 'jpaSharedEM_entityManagerFactory' while setting bean property 'entityManager'
+2025-12-09 17:15:54 - [main] ERROR o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Field appointmentRepository in com.elderlyhealth.olderhealthysystem.service.AppointmentService required a bean named 'entityManagerFactory' that could not be found.
+
+The injection point has the following annotations:
+	- @org.springframework.beans.factory.annotation.Autowired(required=true)
+
+
+Action:
+
+Consider defining a bean named 'entityManagerFactory' in your configuration.
+

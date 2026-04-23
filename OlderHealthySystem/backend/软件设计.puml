@@ -1,0 +1,74 @@
+@startuml
+title 图书馆管理系统通信图 - 组件布局
+
+skinparam component {
+    BackgroundColor<<User>> #e1f5fe
+    BackgroundColor<<Frontend>> #f3e5f5
+    BackgroundColor<<Service>> #e8f5e8
+    BackgroundColor<<API>> #fff3e0
+    BorderColor<<User>> #01579b
+    BorderColor<<Frontend>> #4a148c
+    BorderColor<<Service>> #1b5e20
+    BorderColor<<API>> #e65100
+}
+
+actor "用户/User" as User <<User>>
+
+component "Reception.vue" as Reception <<Frontend>>
+component "guide.vue" as Guide <<Frontend>>
+component "receptionDashboard.vue" as Dashboard <<Frontend>>
+component "LoginPage" as LoginPage <<Frontend>>
+component "RegisterDialog" as RegisterDialog <<Frontend>>
+
+component "UserService" as UserService <<Service>>
+component "ReaderService" as ReaderService <<Service>>
+component "API" as API <<API>>
+
+' 接待页面流程
+User -> Reception : 1. 访问接待首页
+Reception -> API : 2. getNoticesApi()
+API --> Reception : 3. 返回公告列表
+User -> Reception : 4. 点击"进入系统"
+Reception -> LoginPage : 5. 跳转到登录页面
+
+' 登录流程
+User -> LoginPage : 6. 输入用户名密码
+User -> LoginPage : 7. 点击登录
+LoginPage -> UserService : 8. loginApi(credentials)
+UserService --> LoginPage : 9. 返回token
+LoginPage -> UserService : 10. getInfo()
+UserService --> LoginPage : 11. 返回用户信息
+LoginPage -> Dashboard : 12. 跳转首页
+
+' 注册流程
+User -> LoginPage : 13. 点击注册按钮
+
+LoginPage -> RegisterDialog : 14. 显示注册对话框
+User -> RegisterDialog : 15. 填写注册信息
+User -> RegisterDialog : 16. 点击注册
+RegisterDialog -> UserService : 17. registerApi(info)
+UserService --> RegisterDialog : 18. 返回注册结果
+RegisterDialog -> LoginPage : 19. 关闭对话框
+LoginPage -> User : 20. 显示注册成功
+
+' 首页初始化流程
+User -> Dashboard : 21. 访问首页
+Dashboard -> API : 22. getStatsApi()
+API --> Dashboard : 23. 返回统计数据
+Dashboard -> API : 24. getCategoriesApi()
+API --> Dashboard : 25. 返回分类数据
+Dashboard -> API : 26. getHotBooksApi()
+API --> Dashboard : 27. 返回热门图书
+Dashboard -> API : 28. getNoticesApi()
+API --> Dashboard : 29. 返回公告列表
+Dashboard -> User : 30. 渲染首页
+
+' 交互操作流程
+User -> Reception : 31. 点击"查看指南"
+Reception -> Guide : 32. 加载指南组件
+User -> Guide : 33. 浏览指南内容
+User -> Reception : 34. 返回接待页面
+User -> Reception : 35. 点击"查看仪表盘"
+Reception -> Dashboard : 36. 加载仪表盘组件
+
+@enduml

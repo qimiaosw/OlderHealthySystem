@@ -1,0 +1,80 @@
+@startuml
+
+' 定义符号样式
+skinparam rectangle {
+  BackgroundColor White
+  BorderColor Black
+}
+
+skinparam roundrectangle {
+  BackgroundColor White
+  BorderColor Black
+}
+
+skinparam database {
+  BackgroundColor White
+  BorderColor Black
+}
+
+' 外部实体 - 矩形
+rectangle "老年人" as A1
+rectangle "家属" as A2
+rectangle "医生" as A3
+
+' 处理过程 - 圆角矩形
+roundrectangle "P1: 提交健康数据" as P1
+roundrectangle "P2: 提交用药反馈" as P2
+roundrectangle "P3: 处理预约请求" as P3
+roundrectangle "P4: 生成健康报告" as P4
+roundrectangle "P5: 推送通知与提醒" as P5
+
+' 数据存储 - 双横线（数据库符号）
+database "D1: 健康数据库" as D1
+database "D2: 用药计划库" as D2
+database "D3: 预约记录库" as D3
+database "D4: 健康报告库" as D4
+
+' 1. 连接外部实体与处理过程（输入）
+A1 --> P1 : 提交健康数据
+A1 --> P2 : 提交用药反馈
+A1 --> P3 : 提交预约请求
+A1 --> P5 : 一键紧急呼叫
+
+A2 --> P3 : 代为预约医生
+A2 --> P1 : 查看健康数据
+A2 --> P2 : 查看用药计划
+A2 --> P4 : 查看健康报告
+
+A3 --> P2 : 制定用药方案
+A3 --> P3 : 处理预约请求
+A3 --> P4 : 生成健康报告
+
+' 2. 连接处理过程与数据存储（读写操作）
+P1 --> D1 : 存储健康数据
+D1 --> P1 : 读取健康数据\n(显示趋势)
+
+P2 --> D2 : 存储用药计划
+D2 --> P2 : 读取用药计划\n(生成提醒)
+
+P3 --> D3 : 存储预约记录
+D3 --> P3 : 读取预约信息\n(处理预约)
+
+P4 --> D4 : 存储报告数据
+D4 --> P4 : 读取报告数据\n(分发报告)
+D1 --> P4 : 读取历史数据\n(生成报告)
+
+' 3. 连接处理过程与处理过程（内部交互）
+P1 --> P5 : 健康异常信号
+P2 --> P5 : 用药提醒信号
+P3 --> P5 : 预约通知
+
+' 4. 连接处理过程与外部实体（系统输出）
+P5 --> A1 : 推送提醒通知\n(用药、预约)
+P5 --> A2 : 发送健康报警\n紧急通知
+P5 --> A3 : 发送紧急通知
+
+P4 --> A1 : 查看健康报告
+P4 --> A2 : 推送健康报告
+P4 --> A3 : 发送报告完成通知
+
+@enduml
